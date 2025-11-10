@@ -1,5 +1,5 @@
 
-LEDS_BLINKING.elf:     file format elf32-littlearm
+Project_Leds.elf:     file format elf32-littlearm
 
 Sections:
 Idx Name          Size      VMA       LMA       File off  Algn

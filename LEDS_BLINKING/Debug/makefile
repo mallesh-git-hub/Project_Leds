@@ -33,34 +33,34 @@ $(wildcard ../makefile.init) \
 $(wildcard ../makefile.targets) \
 
 
-BUILD_ARTIFACT_NAME := LEDS_BLINKING
+BUILD_ARTIFACT_NAME := Project_Leds
 BUILD_ARTIFACT_EXTENSION := elf
 BUILD_ARTIFACT_PREFIX :=
 BUILD_ARTIFACT := $(BUILD_ARTIFACT_PREFIX)$(BUILD_ARTIFACT_NAME)$(if $(BUILD_ARTIFACT_EXTENSION),.$(BUILD_ARTIFACT_EXTENSION),)
 
 # Add inputs and outputs from these tool invocations to the build variables 
 EXECUTABLES += \
-LEDS_BLINKING.elf \
+Project_Leds.elf \
 
 MAP_FILES += \
-LEDS_BLINKING.map \
+Project_Leds.map \
 
 SIZE_OUTPUT += \
 default.size.stdout \
 
 OBJDUMP_LIST += \
-LEDS_BLINKING.list \
+Project_Leds.list \
 
 
 # All Target
 all: main-build
 
 # Main-build Target
-main-build: LEDS_BLINKING.elf secondary-outputs
+main-build: Project_Leds.elf secondary-outputs
 
 # Tool invocations
-LEDS_BLINKING.elf LEDS_BLINKING.map: $(OBJS) $(USER_OBJS) C:\Embedded\ systems\cube\ IDE\LEDS_BLINKING\STM32F407VGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "LEDS_BLINKING.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Embedded systems\cube IDE\LEDS_BLINKING\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LEDS_BLINKING.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Project_Leds.elf Project_Leds.map: $(OBJS) $(USER_OBJS) C:\Embedded\ systems\cube\ IDE\LEDS_BLINKING\STM32F407VGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "Project_Leds.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Embedded systems\cube IDE\LEDS_BLINKING\STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Project_Leds.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
@@ -69,14 +69,14 @@ default.size.stdout: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
 	@echo 'Finished building: $@'
 	@echo ' '
 
-LEDS_BLINKING.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "LEDS_BLINKING.list"
+Project_Leds.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "Project_Leds.list"
 	@echo 'Finished building: $@'
 	@echo ' '
 
 # Other Targets
 clean:
-	-$(RM) LEDS_BLINKING.elf LEDS_BLINKING.list LEDS_BLINKING.map default.size.stdout
+	-$(RM) Project_Leds.elf Project_Leds.list Project_Leds.map default.size.stdout
 	-@echo ' '
 
 secondary-outputs: $(SIZE_OUTPUT) $(OBJDUMP_LIST)

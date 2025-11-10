@@ -41,11 +41,11 @@ int main(void)
 	{
 		if(SYSTICK->CSR&(0X10000))   // give the input signal
 		{
-			GPIOD->ODR^=(1<<12);  //blink led  green
+			/*GPIOD->ODR^=(1<<12);  //blink led  green
 			GPIOD->ODR^=(1<<13);   //blink led orange
 			GPIOD->ODR^=(1<<14);   //blink led red
 			GPIOD->ODR^=(1<<15);  //blink led blue*/
-			//GPIOD->ODR&=~(1<<13);
+			GPIOD->ODR&=~(1<<13);
 
 		}
 	}
